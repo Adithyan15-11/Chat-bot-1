@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chatbot Pro</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Chat</span>
+                </div>
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-body">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus-circle"></i> New Chat
+                </button>
+
+                <div class="chat-history">
+                    <h4>Recent Chats</h4>
+                    <div class="history-item active">
+                        <i class="fas fa-comment"></i>
+                        <span>Current Chat</span>
+                    </div>
+                    <div class="history-item">
+                        <i class="fas fa-comment"></i>
+                        <span>Previous Chat 1</span>
+                    </div>
+                    <div class="history-item">
+                        <i class="fas fa-comment"></i>
+                        <span>Previous Chat 2</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="bot-info">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                            <span class="status-dot online"></span>
+                        </div>
+                        <div class="bot-details">
+                            <h3>AI Assistant</h3>
+                            <span class="status-text">Online • Ready to help</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" id="exportChat" title="Export Chat">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="header-btn" id="clearChat" title="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>How can I help you today?</h2>
+                    <p>I'm here to assist with any questions you have</p>
+                    <div class="quick-suggestions">
+                        <button class="suggestion-btn" data-msg="What is AI?">
+                            🤖 What is AI?
+                        </button>
+                        <button class="suggestion-btn" data-msg="Tell me a fun fact">
+                            💡 Fun fact
+                        </button>
+                        <button class="suggestion-btn" data-msg="Help me with coding">
+                            💻 Coding help
+                        </button>
+                        <button class="suggestion-btn" data-msg="Explain quantum physics simply">
+                            🔬 Quantum physics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <button class="input-btn" id="attachBtn" title="Attach file">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Type your message here..."
+                        maxlength="2000"
+                    ></textarea>
+                    <div class="input-actions">
+                        <span class="char-counter" id="charCounter">0/2000</span>
+                        <button class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer">
+                    <span><i class="fas fa-shield-alt"></i> AI may make mistakes</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
